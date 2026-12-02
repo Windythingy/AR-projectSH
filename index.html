@@ -1,47 +1,592 @@
-<!doctype html>
-<html>
-  <head>
-    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
-    <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
-  </head>
-  <body style="margin: 0px; overflow: hidden;">
-    <a-scene embedded arjs>
-      
-      <!-- Your custom marker -->
-      <a-marker type="pattern" url="assets/pattern-marker.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
-        <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
-          <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="DANIEL LEE IS AWESOME" 
-                    align="center" 
-                    color="#00FF88" 
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="DANIEL LEE" 
-                    align="center" 
-                    color="#003311" 
-                    position="0 0 -0.05"
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
+<!DOCTYPE html>
+<html lang="en">
 
-          </a-entity>
-          
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>A Digital Journey | Stephanie Hermosillo</title>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+
+  <!-- AR.js -->
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #story-card {
+      display: none;
+      position: fixed;
+      bottom: 25px;
+      left: 5%;
+      width: 90%;
+      max-width: 600px;
+      box-sizing: border-box;
+      padding: 22px;
+      background: rgba(0, 0, 0, 0.88);
+      border: 1px solid #00CFFF;
+      color: white;
+      z-index: 100;
+      border-radius: 4px;
+    }
+
+    #story-card h2 {
+      color: #00CFFF;
+      font-size: 20px;
+      letter-spacing: 3px;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+
+    #story-card p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    #chapter-number {
+      color: #00CFFF;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    #project-credit {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      color: white;
+      font-size: 10px;
+      letter-spacing: 2px;
+      z-index: 50;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="project-credit">
+    STEPHANIE HERMOSILLO · A DIGITAL JOURNEY
+  </div>
+
+  <!-- Narrative Card -->
+  <div id="story-card">
+    <div id="chapter-number">CHAPTER 01</div>
+    <h2 id="story-title"></h2>
+    <p id="story-text"></p>
+  </div>
+
+  <a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    arjs="sourceType: webcam; debugUIEnabled: false;">
+
+    <!-- ================================= -->
+    <!-- 01 - CURIOSITY -->
+    <!-- ================================= -->
+
+    <a-marker
+      type="pattern"
+      url="./pattern-Artboard%201.patt"
+      id="marker1">
+
+      <a-entity
+        position="0 0.7 0"
+        animation="property: position; from: 0 0.5 0; to: 0 1.1 0; dir: alternate; loop: true; dur: 2500; easing: easeInOutSine">
+
+        <a-entity rotation="-90 0 0">
+
+          <a-text
+            value="CURIOSITY"
+            color="#FFFFFF"
+            align="center"
+            position="0 0.2 0"
+            scale="1.8 1.8 1.8"
+            width="5"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="wonder"
+            color="#00CFFF"
+            align="center"
+            position="-0.7 -0.6 0"
+            scale="1 1 1"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="discovery"
+            color="#FFFFFF"
+            align="center"
+            position="0.8 -1 0"
+            scale="0.7 0.7 0.7"
+            side="double">
+          </a-text>
+
         </a-entity>
+      </a-entity>
+    </a-marker>
 
-      </a-marker>
 
-      <a-entity camera></a-entity>
-    </a-scene>
-  </body>
+    <!-- ================================= -->
+    <!-- 02 - EXPLORATION -->
+    <!-- ================================= -->
+
+    <a-marker
+      type="pattern"
+      url="./pattern-Artboard%202.patt"
+      id="marker2">
+
+      <a-entity
+        position="0 0.7 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 12000; easing: linear">
+
+        <a-entity rotation="-90 0 0">
+
+          <a-text
+            value="EXPLORE"
+            color="#FFFFFF"
+            align="center"
+            position="0 0.3 0"
+            scale="1.7 1.7 1.7"
+            width="5"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="the world is bigger"
+            color="#00CFFF"
+            align="center"
+            position="0 -0.5 0"
+            scale="0.8 0.8 0.8"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="than the screen"
+            color="#FFFFFF"
+            align="center"
+            position="0 -1 0"
+            scale="0.8 0.8 0.8"
+            side="double">
+          </a-text>
+
+        </a-entity>
+      </a-entity>
+    </a-marker>
+
+
+    <!-- ================================= -->
+    <!-- 03 - DISCOVERY -->
+    <!-- ================================= -->
+
+    <a-marker
+      type="pattern"
+      url="./pattern-Artboard%203.patt"
+      id="marker3">
+
+      <a-entity
+        position="0 0.7 0"
+        animation="property: scale; from: 0.6 0.6 0.6; to: 1.3 1.3 1.3; dir: alternate; loop: true; dur: 2500">
+
+        <a-entity rotation="-90 0 0">
+
+          <a-text
+            value="WHAT'S BEHIND IT?"
+            color="#FFFFFF"
+            align="center"
+            position="0 0.3 0"
+            scale="1.2 1.2 1.2"
+            width="6"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="look closer"
+            color="#00CFFF"
+            align="center"
+            position="0 -0.5 0"
+            scale="1 1 1"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="understand"
+            color="#FFFFFF"
+            align="center"
+            position="0.5 -1 0"
+            scale="0.7 0.7 0.7"
+            side="double">
+          </a-text>
+
+        </a-entity>
+      </a-entity>
+    </a-marker>
+
+
+    <!-- ================================= -->
+    <!-- 04 - EXPERIMENTATION -->
+    <!-- ================================= -->
+
+    <a-marker
+      type="pattern"
+      url="./pattern-Artboard%204.patt"
+      id="marker4">
+
+      <a-entity
+        position="0 0.7 0"
+        animation="property: rotation; to: 0 0 360; loop: true; dur: 9000; easing: linear">
+
+        <a-entity rotation="-90 0 0">
+
+          <a-text
+            value="ERROR"
+            color="#00CFFF"
+            align="center"
+            position="-0.6 0.3 0"
+            scale="1.7 1.7 1.7"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="RETRY"
+            color="#FFFFFF"
+            align="center"
+            position="0.6 -0.4 0"
+            scale="1.4 1.4 1.4"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="REPEAT"
+            color="#00CFFF"
+            align="center"
+            position="0 -1.1 0"
+            scale="1 1 1"
+            side="double">
+          </a-text>
+
+        </a-entity>
+      </a-entity>
+    </a-marker>
+
+
+    <!-- ================================= -->
+    <!-- 05 - POSSIBILITY -->
+    <!-- ================================= -->
+
+    <a-marker
+      type="pattern"
+      url="./pattern-Artboard%205.patt"
+      id="marker5">
+
+      <a-entity
+        position="0 0.7 0"
+        animation="property: position; from: -0.5 0.7 0; to: 0.5 1.2 0; dir: alternate; loop: true; dur: 3000">
+
+        <a-entity rotation="-90 0 0">
+
+          <a-text
+            value="TWO PATHS"
+            color="#FFFFFF"
+            align="center"
+            position="0 0.4 0"
+            scale="1.6 1.6 1.6"
+            width="5"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="COMPUTER SCIENCE"
+            color="#00CFFF"
+            align="center"
+            position="-0.6 -0.4 0"
+            scale="0.8 0.8 0.8"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="DESIGN"
+            color="#FFFFFF"
+            align="center"
+            position="0.8 -1 0"
+            scale="1 1 1"
+            side="double">
+          </a-text>
+
+        </a-entity>
+      </a-entity>
+    </a-marker>
+
+
+    <!-- ================================= -->
+    <!-- 06 - CONNECTION -->
+    <!-- ================================= -->
+
+    <a-marker
+      type="pattern"
+      url="./pattern-Artboard%206.patt"
+      id="marker6">
+
+      <a-entity
+        position="0 0.7 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+
+        <a-entity rotation="-90 0 0">
+
+          <a-text
+            value="LOGIC"
+            color="#00CFFF"
+            align="center"
+            position="-0.7 0.4 0"
+            scale="1.5 1.5 1.5"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="+"
+            color="#FFFFFF"
+            align="center"
+            position="0 -0.2 0"
+            scale="1.5 1.5 1.5"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="CREATIVITY"
+            color="#00CFFF"
+            align="center"
+            position="0.7 -0.9 0"
+            scale="1.2 1.2 1.2"
+            side="double">
+          </a-text>
+
+        </a-entity>
+      </a-entity>
+    </a-marker>
+
+
+    <!-- ================================= -->
+    <!-- 07 - IDENTITY -->
+    <!-- ================================= -->
+
+    <a-marker
+      type="pattern"
+      url="./pattern-Artboard%207.patt"
+      id="marker7">
+
+      <a-entity
+        position="0 0.7 0"
+        animation="property: scale; from: 0.5 0.5 0.5; to: 1.2 1.2 1.2; dir: alternate; loop: true; dur: 3500">
+
+        <a-entity rotation="-90 0 0">
+
+          <a-text
+            value="BECOMING"
+            color="#FFFFFF"
+            align="center"
+            position="0 0.3 0"
+            scale="1.8 1.8 1.8"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="create"
+            color="#00CFFF"
+            align="center"
+            position="-0.6 -0.5 0"
+            scale="1 1 1"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="connect"
+            color="#FFFFFF"
+            align="center"
+            position="0.6 -1 0"
+            scale="1 1 1"
+            side="double">
+          </a-text>
+
+        </a-entity>
+      </a-entity>
+    </a-marker>
+
+
+    <!-- ================================= -->
+    <!-- 08 - CONTINUATION -->
+    <!-- ================================= -->
+
+    <a-marker
+      type="pattern"
+      url="./pattern-Artboard%208.patt"
+      id="marker8">
+
+      <a-entity
+        position="0 0.7 0"
+        animation="property: position; from: 0 0.5 0; to: 0 1.4 0; dir: alternate; loop: true; dur: 3500">
+
+        <a-entity rotation="-90 0 0">
+
+          <a-text
+            value="STILL BECOMING"
+            color="#FFFFFF"
+            align="center"
+            position="0 0.5 0"
+            scale="1.5 1.5 1.5"
+            width="6"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="still learning"
+            color="#00CFFF"
+            align="center"
+            position="0 -0.4 0"
+            scale="1 1 1"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="still creating"
+            color="#FFFFFF"
+            align="center"
+            position="0 -0.9 0"
+            scale="1 1 1"
+            side="double">
+          </a-text>
+
+          <a-text
+            value="still discovering"
+            color="#00CFFF"
+            align="center"
+            position="0 -1.4 0"
+            scale="0.8 0.8 0.8"
+            side="double">
+          </a-text>
+
+        </a-entity>
+      </a-entity>
+    </a-marker>
+
+
+    <!-- CAMERA -->
+    <a-entity camera></a-entity>
+
+  </a-scene>
+
+
+  <!-- ================================= -->
+  <!-- NARRATIVE EVENT LISTENERS -->
+  <!-- ================================= -->
+
+  <script>
+
+    const stories = {
+
+      marker1: {
+        chapter: "CHAPTER 01",
+        title: "Curiosity",
+        text: "It started with games. Worlds beyond my own, screens that opened doors, and the endless curiosity of wanting to explore."
+      },
+
+      marker2: {
+        chapter: "CHAPTER 02",
+        title: "Exploration",
+        text: "The internet made the world feel bigger. There was always something new to discover, something to learn, something waiting on the other side of a screen."
+      },
+
+      marker3: {
+        chapter: "CHAPTER 03",
+        title: "Discovery",
+        text: "Eventually, I became interested in what existed behind the screen. I didn't just want to experience technology. I wanted to understand how it worked."
+      },
+
+      marker4: {
+        chapter: "CHAPTER 04",
+        title: "Experimentation",
+        text: "Every problem became something to figure out. Every mistake became another attempt. I learned that creativity could exist in finding a solution."
+      },
+
+      marker5: {
+        chapter: "CHAPTER 05",
+        title: "Possibility",
+        text: "I wanted both computer science and design. For a while, they felt like two different directions, but I never wanted to choose between them."
+      },
+
+      marker6: {
+        chapter: "CHAPTER 06",
+        title: "Connection",
+        text: "I realized that technology needed creativity just as much as creativity could benefit from technology. Problem-solving wasn't only logical. It was visual, imaginative, and human."
+      },
+
+      marker7: {
+        chapter: "CHAPTER 07",
+        title: "Identity",
+        text: "I began to see design and technology as connected ways of thinking. One helped me build, the other helped me imagine what could exist."
+      },
+
+      marker8: {
+        chapter: "CHAPTER 08",
+        title: "Continuation",
+        text: "I don't see them as separate paths anymore. They connect through everything I create. I'm still exploring, still learning, and still finding new ways to bring ideas to life."
+      }
+
+    };
+
+
+    const card = document.getElementById("story-card");
+    const chapter = document.getElementById("chapter-number");
+    const title = document.getElementById("story-title");
+    const text = document.getElementById("story-text");
+
+    const activeMarkers = new Set();
+
+    function updateStoryCard() {
+
+      if (activeMarkers.size === 0) {
+        card.style.display = "none";
+        return;
+      }
+
+      const activeId = Array.from(activeMarkers).pop();
+      const story = stories[activeId];
+
+      chapter.textContent = story.chapter;
+      title.textContent = story.title;
+      text.textContent = story.text;
+
+      card.style.display = "block";
+    }
+
+
+    Object.keys(stories).forEach(function(markerId) {
+
+      const marker = document.getElementById(markerId);
+
+      marker.addEventListener("markerFound", function() {
+        activeMarkers.delete(markerId);
+        activeMarkers.add(markerId);
+        updateStoryCard();
+      });
+
+      marker.addEventListener("markerLost", function() {
+        activeMarkers.delete(markerId);
+        updateStoryCard();
+      });
+
+    });
+
+  </script>
+
+</body>
 </html>
